@@ -3,7 +3,16 @@
 [ext_resource type="Script" uid="uid://dgpdjs3higerl" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://bskx7buy11arw" path="res://Farm Life/Farm Life/Character Animations/Idle.png" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://citn43knyfwsx" path="res://Farm Life/Farm Life/Character Animations/Walk.png" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://b20jrtnb3mhim" path="res://Farm Life/Farm Life/Character Animations/Idle_left.png" id="3_sweqy"]
 [ext_resource type="Texture2D" uid="uid://08w707kfksu7" path="res://Farm Life/Farm Life/Character Animations/Walk_right.png" id="4_hqtel"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b88wv"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 224, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgbbb"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(80, 224, 80, 112)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
 atlas = ExtResource("2_i3pqv")
@@ -12,6 +21,22 @@ region = Rect2(0, 0, 80, 112)
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
 atlas = ExtResource("2_i3pqv")
 region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_331ug"]
+atlas = ExtResource("3_sweqy")
+region = Rect2(0, 112, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny14h"]
+atlas = ExtResource("3_sweqy")
+region = Rect2(80, 112, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibah8"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 112, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3iwfv"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(80, 112, 80, 112)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
 atlas = ExtResource("3_i3pqv")
@@ -145,13 +170,46 @@ region = Rect2(560, 112, 80, 112)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_b88wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgbbb")
+}],
+"loop": 1,
+"name": &"idle_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hqtel")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sweqy")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"idle_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_331ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny14h")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibah8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3iwfv")
+}],
+"loop": 1,
+"name": &"idle_right",
 "speed": 5.0
 }, {
 "frames": [{
@@ -275,20 +333,20 @@ animations = [{
 script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=630532620]
-position = Vector2(0, 2)
+position = Vector2(4, -30)
 sprite_frames = SubResource("SpriteFrames_u0ya7")
-animation = &"walk_left"
-frame_progress = 0.40024546
+animation = &"idle_front"
+frame = 1
+frame_progress = 0.91644627
 
 [node name="right" type="CollisionPolygon2D" parent="." unique_id=2061020961]
-visible = false
+position = Vector2(5, -32)
 polygon = PackedVector2Array(3, -3, 3, -8, 3, -14, 3, -18, 4, -30, -1, -31, -8, -29, -13, -22, -12, -10, -17, 2, -18, 11, -15, 16, -20, 24, -26, 29, -26, 44, -1, 45, 16, 45, 17, 34, 14, 27, 13, 18, 10, 8, 7, 2, 6, -2)
 
 [node name="left" type="CollisionPolygon2D" parent="." unique_id=1004562506]
-visible = false
-position = Vector2(2, 1)
+position = Vector2(7, -31)
 polygon = PackedVector2Array(-22, 12, -17, 24, -23, 42, 6, 44, 27, 41, 22, 25, 15, 18, 18, 10, 18, -3, 10, -19, 11, -32, -7, -32, -9, -20, -10, 0)
 
 [node name="front" type="CollisionPolygon2D" parent="." unique_id=100689503]
-visible = false
+position = Vector2(5, -32)
 polygon = PackedVector2Array(-16, -15, -20, -2, -19, 15, -15, 20, -13, 29, -12, 44, 4, 44, 5, 29, 7, 19, 11, 11, 13, -2, 7, -17, 4, -23, 1, -31, -10, -31, -14, -22)

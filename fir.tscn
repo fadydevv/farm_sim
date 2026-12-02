@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dxcw0g5slsswg"]
+
+[ext_resource type="Texture2D" uid="uid://cv673o18bv3bf" path="res://Farm Life/Farm Life/Plants/Trees/Fir.png" id="1_j50hw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1bvp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
+size = Vector2(10, 9)
+
+[node name="Fir" type="Node2D" unique_id=1591178989]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941969406]
+position = Vector2(0.5, -75)
+texture = ExtResource("1_j50hw")
+region_enabled = true
+region_rect = Rect2(100, 0, 91, 160)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=476878754]
+position = Vector2(0.5, -7)
+physics_material_override = SubResource("PhysicsMaterial_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=662262407]
+position = Vector2(-1.5, 7)
+shape = SubResource("RectangleShape2D_u0ya7")

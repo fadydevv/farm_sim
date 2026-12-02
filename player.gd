@@ -41,7 +41,14 @@ func animation(moving: bool):
 		elif facing == "front":
 			ani.play("walk_front")
 	else:
-		ani.play("idle")
+		if facing == "right":
+			ani.play("idle_right")
+		elif facing == "left":
+			ani.play("idle_left")
+		elif facing == "back":
+			ani.play("idle_back")
+		elif facing == "front":
+			ani.play("idle_front")
 func collisions():
 	if facing == "right":
 		poly_r.disabled = false
