@@ -3,21 +3,44 @@ extends CharacterBody2D
 @onready var poly_r : CollisionPolygon2D = $right
 @onready var poly_l : CollisionPolygon2D = $left
 @onready var poly_f : CollisionPolygon2D = $front
+@onready var poly_l_idle: CollisionPolygon2D = $left_idle
+@onready var soil : TileMapLayer = $Soil
 
-var facing: String = "front"
+var can_move := true
+var facing := "front"
+var moving := false
+var action := false
+
+func _ready() -> void:
+	ani.animation_finished.connect(ani_finish)
+
+func ani_finish():
+	action = false
+	can_move = true
 
 func _physics_process(_delta: float) -> void:
-	var input := Input.get_vector("Left", "Right", "Back", "Front")
-	velocity = input * 100 #speed
-	move_and_slide()
-	
-	if input != Vector2.ZERO:
-		direction(input)
-		collisions()
-		animation(true)
+	if can_move == true:
+		var inputdir := Input.get_vector("Left", "Right", "Back", "Front")
+		var actionin := Input.is_action_just_pressed("Water")
+		velocity = inputdir * 200 # speed
+		move_and_slide()
+		
+		if inputdir != Vector2.ZERO:
+			moving=true
+			direction(inputdir)
+			collisions()
+			animation()
+		else:
+			moving=false
+			collisions()
+			animation()
+
+		if actionin == true:
+			action = true
 	else:
+		moving=false
 		collisions()
-		animation(false)
+		animation()
 
 func direction(dir: Vector2):
 	if absf(dir.x) >= absf(dir.y):
@@ -30,35 +53,47 @@ func direction(dir: Vector2):
 			facing = "front"
 		elif dir.y < 0:
 			facing = "back"
-func animation(moving: bool):
-	if moving == true:
+func animation():
+	if action == true:
 		if facing == "right":
-			ani.play("walk_right")
+				ani.play("water_right")
 		elif facing == "left":
-			ani.play("walk_left")
+				ani.play("water_left")
 		elif facing == "back":
-			ani.play("walk_back")
+				ani.play("water_back")
 		elif facing == "front":
-			ani.play("walk_front")
-	else:
-		if facing == "right":
-			ani.play("idle_right")
-		elif facing == "left":
-			ani.play("idle_left")
-		elif facing == "back":
-			ani.play("idle_back")
-		elif facing == "front":
-			ani.play("idle_front")
+				ani.play("water_front")
+		can_move = false
+	elif action == false:
+		if moving == true:
+			if facing == "right":
+				ani.play("walk_right")
+			elif facing == "left":
+				ani.play("walk_left")
+			elif facing == "back":
+				ani.play("walk_back")
+			elif facing == "front":
+				ani.play("walk_front")
+		else:
+			if facing == "right":
+				ani.play("idle_right")
+			elif facing == "left":
+				ani.play("idle_left")
+			elif facing == "back":
+				ani.play("idle_back")
+			elif facing == "front":
+				ani.play("idle_front")
 func collisions():
+	poly_l_idle.disabled= true
+	poly_r.disabled = true
+	poly_l.disabled = true
+	poly_f.disabled = true
 	if facing == "right":
 		poly_r.disabled = false
-		poly_l.disabled = true
-		poly_f.disabled = true
 	elif facing == "left":
-		poly_r.disabled = true
-		poly_l.disabled = false
-		poly_f.disabled = true
+		if moving == true:
+			poly_l.disabled = false
+		elif moving == false:
+			poly_l_idle.disabled = false
 	else:
-		poly_r.disabled = true
-		poly_l.disabled = true
 		poly_f.disabled = false

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dlg1pqo3xncaj"]
+
+[ext_resource type="Texture2D" uid="uid://d0quu34uaculs" path="res://Farm Life/Farm Life/Plants/Trees/Birch.png" id="1_dnepr"]
+[ext_resource type="Texture2D" uid="uid://ord37xm6tmnv" path="res://Farm Life/Farm Life/Plants/Trees/Tree shadow.png" id="2_sx03o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
+size = Vector2(12, 4)
+
+[node name="Birch" type="Node2D" unique_id=1758436634]
+
+[node name="Tree" type="Sprite2D" parent="." unique_id=2096569732]
+position = Vector2(0, -84)
+texture = ExtResource("1_dnepr")
+region_enabled = true
+region_rect = Rect2(131, 4, 84, 172)
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1154660724]
+modulate = Color(0, 0, 0, 0.18431373)
+position = Vector2(-2.3841858e-07, 0)
+scale = Vector2(0.80625004, 1)
+texture = ExtResource("2_sx03o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=205822340]
+visible = false
+position = Vector2(0, -84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=20575276]
+position = Vector2(0, 84)
+shape = SubResource("RectangleShape2D_u0ya7")
