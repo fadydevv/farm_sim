@@ -8,6 +8,44 @@
 [ext_resource type="Texture2D" uid="uid://tju68l0qyv6n" path="res://Farm Life/Farm Life/Fences/Wooden Fence/Wooden fence.png" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://bjthm2346wpnn" path="res://Farm Life/Farm Life/Terrain/Garden beds.png" id="7_272bh"]
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vw27"]
+texture = ExtResource("7_272bh")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+4:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+10:2/0 = 0
+4:3/0 = 0
+10:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+4:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+10:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_wt34f"]
+sources/0 = SubResource("TileSetAtlasSource_5vw27")
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_f50pn")
 0:0/0 = 0
@@ -470,46 +508,12 @@ sources/0 = SubResource("TileSetAtlasSource_1bvp3")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
 size = Vector2(645, 11)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vw27"]
-texture = ExtResource("7_272bh")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-4:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-10:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-4:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-10:2/0 = 0
-4:3/0 = 0
-10:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-4:4/0 = 0
-6:4/0 = 0
-7:4/0 = 0
-8:4/0 = 0
-10:4/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_wt34f"]
-sources/0 = SubResource("TileSetAtlasSource_5vw27")
-
 [node name="Main" type="Node2D" unique_id=143491029]
 y_sort_enabled = true
+
+[node name="soil" type="TileMapLayer" parent="." unique_id=999240123]
+tile_map_data = PackedByteArray("AAATAAkAAAAAAAAAAAAUAAkAAAABAAAAAAAVAAkAAAACAAAAAAATAAoAAAAAAAEAAAAUAAoAAAABAAEAAAAVAAoAAAACAAEAAAATAAsAAAAAAAEAAAAUAAsAAAABAAEAAAAVAAsAAAACAAEAAAATAAwAAAAAAAIAAAAUAAwAAAABAAIAAAAVAAwAAAACAAIAAAA=")
+tile_set = SubResource("TileSet_wt34f")
 
 [node name="Fir" parent="." unique_id=1591178989 instance=ExtResource("1_1bvp3")]
 position = Vector2(135, -92)
@@ -569,7 +573,3 @@ y_sort_origin = 100
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FenceT_sort/StaticBody2D" unique_id=1116643832]
 position = Vector2(391.5, -6.5)
 shape = SubResource("RectangleShape2D_u0ya7")
-
-[node name="Soil" type="TileMapLayer" parent="." unique_id=999240123]
-tile_map_data = PackedByteArray("AAATAAkAAAAAAAAAAAAUAAkAAAABAAAAAAAVAAkAAAACAAAAAAATAAoAAAAAAAEAAAAUAAoAAAABAAEAAAAVAAoAAAACAAEAAAATAAsAAAAAAAEAAAAUAAsAAAABAAEAAAAVAAsAAAACAAEAAAATAAwAAAAAAAIAAAAUAAwAAAABAAIAAAAVAAwAAAACAAIAAAA=")
-tile_set = SubResource("TileSet_wt34f")

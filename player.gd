@@ -1,23 +1,54 @@
 extends CharacterBody2D
+
 @onready var ani : AnimatedSprite2D = $AnimatedSprite2D
 @onready var poly_r : CollisionPolygon2D = $right
 @onready var poly_l : CollisionPolygon2D = $left
 @onready var poly_f : CollisionPolygon2D = $front
 @onready var poly_l_idle: CollisionPolygon2D = $left_idle
-@onready var soil : TileMapLayer = $Soil
+@onready var soil: TileMapLayer = $"../soil"
 
 var can_move := true
 var facing := "front"
 var moving := false
 var action := false
 
+const dry_wet := {
+	Vector2i(0,0):Vector2i(6,0),
+	Vector2i(0,1):Vector2i(6,1),
+	Vector2i(0,2):Vector2i(6,2),
+	Vector2i(1,0):Vector2i(7,0),
+	Vector2i(1,1):Vector2i(7,1),
+	Vector2i(1,2):Vector2i(7,2),
+	Vector2i(2,0):Vector2i(8,0),
+	Vector2i(2,1):Vector2i(8,1),
+	Vector2i(2,2):Vector2i(8,2),
+}
+
+const face_dir := {
+	"right": Vector2.RIGHT,
+	"left": Vector2.LEFT,
+	"back": Vector2.UP,
+	"front": Vector2.DOWN
+}
+
 func _ready() -> void:
 	ani.animation_finished.connect(ani_finish)
 
 func ani_finish():
-	action = false
-	can_move = true
+	if action:
+		water()
+		action = false
+		can_move = true
 
+func water():
+	var target : Vector2 = global_position + face_dir[facing] * soil.tile_set.tile_size.x + Vector2(16, 0)
+	var cell := soil.local_to_map(soil.to_local(target))
+	var source := soil.get_cell_source_id(cell)
+	if source == -1:
+		return
+	var atlas := soil.get_cell_atlas_coords(cell)
+	soil.set_cell(cell, source, dry_wet[atlas])
+	
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
 		var inputdir := Input.get_vector("Left", "Right", "Back", "Front")

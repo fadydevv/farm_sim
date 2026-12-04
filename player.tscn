@@ -602,4 +602,5 @@ position = Vector2(0, -6)
 polygon = PackedVector2Array(-2, 11, -3, -3, 17, -3, 16, 11)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=428349458]
-position = Vector2(0, -40)
+position = Vector2(1, -40)
+zoom = Vector2(2, 2)
