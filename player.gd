@@ -5,7 +5,8 @@ extends CharacterBody2D
 @onready var poly_l : CollisionPolygon2D = $left
 @onready var poly_f : CollisionPolygon2D = $front
 @onready var poly_l_idle: CollisionPolygon2D = $left_idle
-@onready var soil: TileMapLayer = $"../soil"
+@onready var soil: TileMapLayer = $"../Soil"
+@onready var holes: TileMapLayer = $"../Holes"
 
 var can_move := true
 var facing := "front"
@@ -24,6 +25,18 @@ const dry_wet := {
 	Vector2i(2,2):Vector2i(8,2),
 }
 
+const hole_types := [
+	Vector2i(6, 0),
+	Vector2i(6, 1),
+	Vector2i(6, 2),
+	Vector2i(7, 0),
+	Vector2i(7, 1),
+	Vector2i(7, 2),
+	Vector2i(8, 0),
+	Vector2i(8, 1),
+	Vector2i(8, 2)
+]
+
 const face_dir := {
 	"right": Vector2.RIGHT,
 	"left": Vector2.LEFT,
@@ -36,18 +49,29 @@ func _ready() -> void:
 
 func ani_finish():
 	if action:
-		water()
+		hole()
 		action = false
 		can_move = true
+
+func hole():
+	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x + Vector2(16,0)
+	var cell := holes.local_to_map(holes.to_local(target))
+	var cell_soil := soil.local_to_map(holes.to_local(target))
+	var source_soil := soil.get_cell_source_id(cell_soil)
+	if source_soil == -1:
+		return
+	else:
+		holes.set_cell(cell, 0, hole_types.pick_random())
 
 func water():
 	var target : Vector2 = global_position + face_dir[facing] * soil.tile_set.tile_size.x + Vector2(16, 0)
 	var cell := soil.local_to_map(soil.to_local(target))
+	var atlas := soil.get_cell_atlas_coords(cell)
 	var source := soil.get_cell_source_id(cell)
 	if source == -1:
 		return
-	var atlas := soil.get_cell_atlas_coords(cell)
-	soil.set_cell(cell, source, dry_wet[atlas])
+	else:
+		soil.set_cell(cell, source, dry_wet[atlas])
 	
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
