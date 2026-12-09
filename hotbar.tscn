@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dk3edvd3gqkiu"]
+
+[ext_resource type="Script" uid="uid://btyp65s3xhmiq" path="res://hotbar.gd" id="1_l6vt0"]
+[ext_resource type="Texture2D" uid="uid://6vrphnp6trtt" path="res://Farm Life/Farm Life/Tools/Tools icons6.png" id="2_0tjp8"]
+[ext_resource type="Texture2D" uid="uid://b3gmwhwyuuol1" path="res://Farm Life/Farm Life/Tools/Tools icons4.png" id="3_8yape"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1222686219]
+script = ExtResource("1_l6vt0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1112326820]
+offset_left = 151.0
+offset_top = 275.0
+offset_right = 573.0
+offset_bottom = 307.0
+size_flags_stretch_ratio = 0.0
+alignment = 1
+
+[node name="Bar1" type="PanelContainer" parent="HBoxContainer" unique_id=1258239940]
+layout_mode = 2
+
+[node name="Watering" type="TextureRect" parent="HBoxContainer/Bar1" unique_id=2112375563]
+layout_mode = 2
+texture = ExtResource("2_0tjp8")
+stretch_mode = 2
+
+[node name="Bar2" type="PanelContainer" parent="HBoxContainer" unique_id=336421935]
+layout_mode = 2
+
+[node name="Shovel" type="TextureRect" parent="HBoxContainer/Bar2" unique_id=426187541]
+layout_mode = 2
+texture = ExtResource("3_8yape")

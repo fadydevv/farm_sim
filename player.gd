@@ -7,11 +7,13 @@ extends CharacterBody2D
 @onready var poly_l_idle: CollisionPolygon2D = $left_idle
 @onready var soil: TileMapLayer = $"../Soil"
 @onready var holes: TileMapLayer = $"../Holes"
+@onready var hotbar: CanvasLayer = $"../Hotbar"
 
 var can_move := true
 var facing := "front"
 var moving := false
 var action := false
+var curr_tool : String
 
 const dry_wet := {
 	Vector2i(0,0):Vector2i(6,0),
@@ -46,15 +48,25 @@ const face_dir := {
 
 func _ready() -> void:
 	ani.animation_finished.connect(ani_finish)
+	hotbar.tool_selc.connect(tool_selection)
 
 func ani_finish():
 	if action:
-		hole()
+		tool_activate()
 		action = false
 		can_move = true
 
+func tool_selection(name: String):
+	curr_tool = name
+
+func tool_activate():
+	if curr_tool == "watering_can":
+		water()
+	elif curr_tool == "shovel":
+		hole()
+
 func hole():
-	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x + Vector2(16,0)
+	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x
 	var cell := holes.local_to_map(holes.to_local(target))
 	var cell_soil := soil.local_to_map(holes.to_local(target))
 	var source_soil := soil.get_cell_source_id(cell_soil)
@@ -64,7 +76,7 @@ func hole():
 		holes.set_cell(cell, 0, hole_types.pick_random())
 
 func water():
-	var target : Vector2 = global_position + face_dir[facing] * soil.tile_set.tile_size.x + Vector2(16, 0)
+	var target : Vector2 = global_position + face_dir[facing] * soil.tile_set.tile_size.x
 	var cell := soil.local_to_map(soil.to_local(target))
 	var atlas := soil.get_cell_atlas_coords(cell)
 	var source := soil.get_cell_source_id(cell)
@@ -76,7 +88,7 @@ func water():
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
 		var inputdir := Input.get_vector("Left", "Right", "Back", "Front")
-		var actionin := Input.is_action_just_pressed("Water")
+		var actionin := Input.is_action_just_pressed("Action")
 		velocity = inputdir * 200 # speed
 		move_and_slide()
 		
@@ -110,15 +122,28 @@ func direction(dir: Vector2):
 			facing = "back"
 func animation():
 	if action == true:
-		if facing == "right":
-				ani.play("water_right")
-		elif facing == "left":
-				ani.play("water_left")
-		elif facing == "back":
-				ani.play("water_back")
-		elif facing == "front":
-				ani.play("water_front")
-		can_move = false
+		if curr_tool == "watering_can":
+			if facing == "right":
+					ani.play("water_right")
+			elif facing == "left":
+					ani.play("water_left")
+			elif facing == "back":
+					ani.play("water_back")
+			elif facing == "front":
+					ani.play("water_front")
+			can_move = false
+		elif curr_tool == "shovel":
+			if facing == "right":
+				ani.play("dig_right")
+			elif facing == "left":
+				ani.play("dig_left")
+			elif facing == "back":
+				ani.play("dig_back")
+			elif facing == "front":
+				ani.play("dig_front")
+			can_move = false
+		else:
+			action = false
 	elif action == false:
 		if moving == true:
 			if facing == "right":
