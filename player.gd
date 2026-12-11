@@ -10,13 +10,13 @@ extends CharacterBody2D
 @onready var hotbar: CanvasLayer = $"Hotbar"
 @onready var farm: Node2D = $"../Farm"
 
-signal position_vector(vector: Vector2i)
+signal position_vector(vector: Vector2)
 
 var can_move := true
 var facing := "front"
 var moving := false
 var action := false
-var curr_tool : String
+var curr_tool := "none"
 
 const face_dir := {
 	"right": Vector2.RIGHT,
@@ -36,14 +36,15 @@ func ani_finish():
 		can_move = true
 
 func vector_player():
-	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x
+	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x * 1.25
 	position_vector.emit(target)
 	
-func tool_selection(name: String):
-	curr_tool = name
+func tool_selection(tool_name: String):
+	curr_tool = tool_name
 
 func tool_activate():
-	vector_player()
+	if curr_tool == "none":
+		return
 	if curr_tool == "watering_can":
 		farm.water()
 	elif curr_tool == "shovel":
@@ -51,6 +52,7 @@ func tool_activate():
 	
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
+		vector_player()
 		var inputdir := Input.get_vector("Left", "Right", "Back", "Front")
 		var actionin := Input.is_action_just_pressed("Action")
 		velocity = inputdir * 100 # speed

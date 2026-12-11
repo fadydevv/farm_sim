@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bjtorg4qt5nl" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cfb363llul8gu" path="res://Farm Life/Farm Life/Terrain/holes.png" id="2_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dlg1pqo3xncaj" path="res://birch.tscn" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://c4q7033gjdx5l" path="res://Farm Life/Farm Life/Terrain/highlight.png" id="3_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dp2xf231vsynl" path="res://tree.tscn" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://tju68l0qyv6n" path="res://Farm Life/Farm Life/Fences/Wooden Fence/Wooden fence.png" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://n64lp512pfwa" path="res://farm.tscn" id="3_kek77"]
@@ -62,6 +63,13 @@ texture = ExtResource("2_5vw27")
 
 [sub_resource type="TileSet" id="TileSet_5vw27"]
 sources/0 = SubResource("TileSetAtlasSource_kek77")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_efxa6"]
+texture = ExtResource("3_4c57u")
+6:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ashne"]
+sources/0 = SubResource("TileSetAtlasSource_efxa6")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_f50pn")
@@ -534,6 +542,9 @@ tile_set = SubResource("TileSet_wt34f")
 
 [node name="Holes" type="TileMapLayer" parent="." unique_id=1533481277]
 tile_set = SubResource("TileSet_5vw27")
+
+[node name="Highlight" type="TileMapLayer" parent="." unique_id=1758410856]
+tile_set = SubResource("TileSet_ashne")
 
 [node name="Farm" parent="." unique_id=108161516 instance=ExtResource("3_kek77")]
 

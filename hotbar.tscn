@@ -8,10 +8,11 @@
 script = ExtResource("1_l6vt0")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1112326820]
-offset_left = 336.0
-offset_top = 575.0
-offset_right = 758.0
-offset_bottom = 607.0
+offset_left = 320.0
+offset_top = 828.0
+offset_right = 742.0
+offset_bottom = 860.0
+scale = Vector2(2.5, 2.5)
 size_flags_stretch_ratio = 0.0
 alignment = 1
 
@@ -23,9 +24,17 @@ layout_mode = 2
 texture = ExtResource("2_0tjp8")
 stretch_mode = 2
 
+[node name="B1" type="Button" parent="HBoxContainer/Bar1" unique_id=646235128]
+layout_mode = 2
+focus_mode = 0
+
 [node name="Bar2" type="PanelContainer" parent="HBoxContainer" unique_id=336421935]
 layout_mode = 2
 
 [node name="Shovel" type="TextureRect" parent="HBoxContainer/Bar2" unique_id=426187541]
 layout_mode = 2
 texture = ExtResource("3_8yape")
+
+[node name="B2" type="Button" parent="HBoxContainer/Bar2" unique_id=629061380]
+layout_mode = 2
+focus_mode = 0
