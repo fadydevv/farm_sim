@@ -8,10 +8,10 @@
 script = ExtResource("1_l6vt0")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1112326820]
-offset_left = 151.0
-offset_top = 275.0
-offset_right = 573.0
-offset_bottom = 307.0
+offset_left = 336.0
+offset_top = 575.0
+offset_right = 758.0
+offset_bottom = 607.0
 size_flags_stretch_ratio = 0.0
 alignment = 1
 

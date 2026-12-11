@@ -7,37 +7,16 @@ extends CharacterBody2D
 @onready var poly_l_idle: CollisionPolygon2D = $left_idle
 @onready var soil: TileMapLayer = $"../Soil"
 @onready var holes: TileMapLayer = $"../Holes"
-@onready var hotbar: CanvasLayer = $"../Hotbar"
+@onready var hotbar: CanvasLayer = $"Hotbar"
+@onready var farm: Node2D = $"../Farm"
+
+signal position_vector(vector: Vector2i)
 
 var can_move := true
 var facing := "front"
 var moving := false
 var action := false
 var curr_tool : String
-
-const dry_wet := {
-	Vector2i(0,0):Vector2i(6,0),
-	Vector2i(0,1):Vector2i(6,1),
-	Vector2i(0,2):Vector2i(6,2),
-	Vector2i(1,0):Vector2i(7,0),
-	Vector2i(1,1):Vector2i(7,1),
-	Vector2i(1,2):Vector2i(7,2),
-	Vector2i(2,0):Vector2i(8,0),
-	Vector2i(2,1):Vector2i(8,1),
-	Vector2i(2,2):Vector2i(8,2),
-}
-
-const hole_types := [
-	Vector2i(6, 0),
-	Vector2i(6, 1),
-	Vector2i(6, 2),
-	Vector2i(7, 0),
-	Vector2i(7, 1),
-	Vector2i(7, 2),
-	Vector2i(8, 0),
-	Vector2i(8, 1),
-	Vector2i(8, 2)
-]
 
 const face_dir := {
 	"right": Vector2.RIGHT,
@@ -56,40 +35,25 @@ func ani_finish():
 		action = false
 		can_move = true
 
+func vector_player():
+	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x
+	position_vector.emit(target)
+	
 func tool_selection(name: String):
 	curr_tool = name
 
 func tool_activate():
+	vector_player()
 	if curr_tool == "watering_can":
-		water()
+		farm.water()
 	elif curr_tool == "shovel":
-		hole()
-
-func hole():
-	var target: Vector2 = global_position + face_dir[facing] * holes.tile_set.tile_size.x
-	var cell := holes.local_to_map(holes.to_local(target))
-	var cell_soil := soil.local_to_map(holes.to_local(target))
-	var source_soil := soil.get_cell_source_id(cell_soil)
-	if source_soil == -1:
-		return
-	else:
-		holes.set_cell(cell, 0, hole_types.pick_random())
-
-func water():
-	var target : Vector2 = global_position + face_dir[facing] * soil.tile_set.tile_size.x
-	var cell := soil.local_to_map(soil.to_local(target))
-	var atlas := soil.get_cell_atlas_coords(cell)
-	var source := soil.get_cell_source_id(cell)
-	if source == -1:
-		return
-	else:
-		soil.set_cell(cell, source, dry_wet[atlas])
+		farm.hole()
 	
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
 		var inputdir := Input.get_vector("Left", "Right", "Back", "Front")
 		var actionin := Input.is_action_just_pressed("Action")
-		velocity = inputdir * 200 # speed
+		velocity = inputdir * 100 # speed
 		move_and_slide()
 		
 		if inputdir != Vector2.ZERO:

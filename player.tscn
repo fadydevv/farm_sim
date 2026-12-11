@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://08w707kfksu7" path="res://Farm Life/Farm Life/Character Animations/Walk_right.png" id="4_hqtel"]
 [ext_resource type="Texture2D" uid="uid://bbq4oynkbdrjp" path="res://Farm Life/Farm Life/Character Animations/Watering can.png" id="6_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://c4gxje6a5a1k7" path="res://Farm Life/Farm Life/Character Animations/Watering can_left.png" id="7_dw050"]
+[ext_resource type="PackedScene" uid="uid://dk3edvd3gqkiu" path="res://hotbar.tscn" id="10_n7ghd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ee2o4"]
 atlas = ExtResource("2_b26j0")
@@ -823,4 +824,6 @@ polygon = PackedVector2Array(-2, 11, -3, -3, 17, -3, 16, 11)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=428349458]
 position = Vector2(1, -40)
-zoom = Vector2(2, 2)
+zoom = Vector2(3, 3)
+
+[node name="Hotbar" parent="." unique_id=1222686219 instance=ExtResource("10_n7ghd")]
