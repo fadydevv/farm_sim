@@ -43,12 +43,14 @@ func tool_selection(tool_name: String):
 	curr_tool = tool_name
 
 func tool_activate():
-	if curr_tool == "none":
-		return
 	if curr_tool == "watering_can":
 		farm.water()
 	elif curr_tool == "shovel":
 		farm.hole()
+	elif curr_tool == "I3":
+		farm.crop()
+	else:
+		return
 	
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
@@ -108,6 +110,8 @@ func animation():
 			elif facing == "front":
 				ani.play("dig_front")
 			can_move = false
+		elif curr_tool != "none":
+			ani_finish()
 		else:
 			action = false
 	elif action == false:

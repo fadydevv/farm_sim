@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dcx7nu1vwkw8i"]
 
 [ext_resource type="PackedScene" uid="uid://dxcw0g5slsswg" path="res://fir.tscn" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dunipav37m2hx" path="res://Farm Life/Farm Life/Plants/Crops/Tomato.png" id="1_efxa6"]
 [ext_resource type="Texture2D" uid="uid://dlera6c4c8hvh" path="res://Farm Life/Farm Life/Terrain/Terrain.png" id="1_f50pn"]
 [ext_resource type="PackedScene" uid="uid://bjtorg4qt5nl" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cfb363llul8gu" path="res://Farm Life/Farm Life/Terrain/holes.png" id="2_5vw27"]
@@ -70,6 +71,21 @@ texture = ExtResource("3_4c57u")
 
 [sub_resource type="TileSet" id="TileSet_ashne"]
 sources/0 = SubResource("TileSetAtlasSource_efxa6")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dg77c"]
+texture = ExtResource("1_efxa6")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2t48w"]
+sources/0 = SubResource("TileSetAtlasSource_dg77c")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("1_f50pn")
@@ -546,6 +562,9 @@ tile_set = SubResource("TileSet_5vw27")
 [node name="Highlight" type="TileMapLayer" parent="." unique_id=1758410856]
 tile_set = SubResource("TileSet_ashne")
 
+[node name="Crops" type="TileMapLayer" parent="." unique_id=790273103]
+tile_set = SubResource("TileSet_2t48w")
+
 [node name="Farm" parent="." unique_id=108161516 instance=ExtResource("3_kek77")]
 
 [node name="Fir" parent="." unique_id=1591178989 instance=ExtResource("1_1bvp3")]
@@ -558,7 +577,7 @@ position = Vector2(220, 101)
 position = Vector2(331, -88)
 
 [node name="player" parent="." unique_id=1915279029 instance=ExtResource("2_0xm2m")]
-position = Vector2(146, 184)
+position = Vector2(218, 371)
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1624416880]
 z_index = -1

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://btyp65s3xhmiq" path="res://hotbar.gd" id="1_l6vt0"]
 [ext_resource type="Texture2D" uid="uid://6vrphnp6trtt" path="res://Farm Life/Farm Life/Tools/Tools icons6.png" id="2_0tjp8"]
 [ext_resource type="Texture2D" uid="uid://b3gmwhwyuuol1" path="res://Farm Life/Farm Life/Tools/Tools icons4.png" id="3_8yape"]
+[ext_resource type="Texture2D" uid="uid://6awugte32of6" path="res://Farm Life/Farm Life/Tools/Tools icons8.png" id="4_0tjp8"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1222686219]
 script = ExtResource("1_l6vt0")
@@ -38,3 +39,13 @@ texture = ExtResource("3_8yape")
 [node name="B2" type="Button" parent="HBoxContainer/Bar2" unique_id=629061380]
 layout_mode = 2
 focus_mode = 0
+
+[node name="Bar3" type="PanelContainer" parent="HBoxContainer" unique_id=632629422]
+layout_mode = 2
+
+[node name="Item3" type="TextureRect" parent="HBoxContainer/Bar3" unique_id=1608865699]
+layout_mode = 2
+texture = ExtResource("4_0tjp8")
+
+[node name="B3" type="Button" parent="HBoxContainer/Bar3" unique_id=1898230441]
+layout_mode = 2
