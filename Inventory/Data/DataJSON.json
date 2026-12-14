@@ -1,0 +1,30 @@
+{
+	"Watering Can":
+	{
+	  "ItemCategory": "Tool",
+	  "StackSize": 1,
+	  "Areacovered": 1,
+	  "Description": "waters"
+	},
+	"Shovel":
+	{
+		"ItemCategory": "Tool",
+		"StackSize": 1,
+		"Areacovered": 1,
+		"Description": "digs"
+	},
+	"Tomato":
+	{
+		"ItemCategory": "Crop",
+		"StackSize": 12,
+		"Price": 10,
+		"Description": "I can't believe this is a fruit"
+	},
+	"Tomato Seeds":
+	{
+		"ItemCategory": "Seed",
+		"StackSize": 12,
+		"Price": 0.50,
+		"Description": "seeds"
+	}
+}

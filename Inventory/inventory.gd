@@ -18,12 +18,28 @@ func  slot_input(event: InputEvent, slot: slotclass):
 				# mouse not holding item
 				holding_item = null
 			else:
+				# if the item in the slot is not the item held
+				if slot.item.item_name != holding_item.item_name:
 				# puts the item in the slot in a variable temporarily
-				var temp_item = slot.item
-				slot.pickslot()
-				temp_item.global_position = event.global_position
-				slot.putslot(holding_item)
-				holding_item = temp_item
+					var temp_item = slot.item
+					slot.pickslot()
+					temp_item.global_position = event.global_position
+					slot.putslot(holding_item)
+					holding_item = temp_item
+				else:
+					var stack_size = int(jsondata.item_data[slot.item.item_name]["StackSize"])
+					# Finds difference between the num of items in the slot and max items
+					var diff = stack_size - slot.item.item_quantity
+					if diff > 0:
+						# if the items helf can fit into the slot
+						if diff >= holding_item.item_quantity:
+							slot.item.add_item_quant(holding_item.item_quantity)
+							#delets the item held
+							holding_item.queue_free()
+							holding_item = null
+						else:
+							slot.item.add_item_quant(diff)
+							holding_item.dec_item_quant(diff)
 		# If the slot has an item
 		elif slot.item:
 			holding_item = slot.item

@@ -15,6 +15,10 @@ run/main_scene="uid://bl8j8ay41n5jm"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+jsondata="*uid://b2i6273qp1rrd"
+
 [display]
 
 window/size/viewport_width=1906
