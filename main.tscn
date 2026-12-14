@@ -577,7 +577,7 @@ position = Vector2(220, 101)
 position = Vector2(331, -88)
 
 [node name="player" parent="." unique_id=1915279029 instance=ExtResource("2_0xm2m")]
-position = Vector2(218, 371)
+position = Vector2(174, 194)
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1624416880]
 z_index = -1

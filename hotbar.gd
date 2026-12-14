@@ -5,7 +5,7 @@ extends CanvasLayer
 @onready var bar3 : PanelContainer = $HBoxContainer/Bar3
 @onready var but1 : Button = $HBoxContainer/Bar1/B1
 @onready var but2 : Button = $HBoxContainer/Bar2/B2
-@onready var but3 : Button = $HBoxContainer/Bar3/B3
+@onready var but3 : Button = $HBoxContainer/Bar3/B3 
 
 signal tool_selc(name: String)
 const tools := ["none", "watering_can", "shovel", "I3"]

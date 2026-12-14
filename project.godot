@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Farm Simulator"
-run/main_scene="uid://dcx7nu1vwkw8i"
+run/main_scene="uid://bl8j8ay41n5jm"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
